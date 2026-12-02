@@ -40,3 +40,12 @@ Criteria: real fundamental link, equilibrium std above the cost floor
 - LST: strong link but wstETH/rETH/cbETH drift upward vs ETH (staking rewards).
 - Majors and sector pairs: wider spreads, weaker links, thinner pools.
 Data: CoinGecko Demo API, hourly via market_chart/range, 365-day limit.
+
+## Multiple testing
+Testing m pairs at 5% yields about 0.05·m false positives. Bonferroni (p < α/m)
+is safe but misses real pairs. Benjamini-Hochberg controls the false discovery
+rate: sort p-values, find the largest rank i with p_(i) ≤ (i/m)·α, select all up
+to it. Used for screening in Phase 4.
+Out-of-sample: pick β on a training window, test the spread on later data with a
+standard ADF (valid because nothing was fitted on it). Use each OOS window once.
+Experiment (10 true / 90 null pairs): <fill in the three rows>.

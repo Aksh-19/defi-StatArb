@@ -30,3 +30,10 @@ sell 1 ETH → 0.35% below mid, 10 ETH → 0.79%, 100 ETH → 5.03%.
   combined cost of both legs, plus gas, or the trade loses money.
 - Uniswap V3 concentrates liquidity in price ranges, so depth varies with
   price (covered later at overview level).
+
+## Reading a V3 pool
+getPool(tokenA, tokenB, fee) finds the pool. slot0 gives sqrtPriceX96;
+price = (sqrtPriceX96/2^96)^2 × 10^(dec0 − dec1) is token1 per token0 (tokens are
+sorted by address). Liquidity L gives virtual reserves x = L/√P, y = L·√P:
+within the current price range the pool acts like x·y = k.
+Measured: <fill in prices and virtual reserves across fee tiers>.
